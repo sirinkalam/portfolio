@@ -1,26 +1,60 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-obsidian: #0d0e12;
+  --bg-obsidian-surface: #14161d;
+  --bg-obsidian-elevated: #1b1e27;
+  --bg-alabaster: #f6f4ef;
+  --bg-alabaster-surface: #ece8df;
+  --bg-paper: #ffffff;
+  --accent-gold: #d4a253;
+  --accent-gold-dark: #9c6a1c;
+  --text-light: #f6f4ef;
+  --text-light-muted: #a1a6b3;
+  --text-dark: #14161d;
+  --text-dark-muted: #525763;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-space-grotesk);
+  --font-sans: var(--font-manrope);
+  --font-mono: var(--font-jetbrains-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-obsidian);
+  color: var(--text-light);
+  font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: rgba(212, 162, 83, 0.28);
+  color: inherit;
+}
+
+/* Subtle editorial architectural grid */
+.bg-editorial-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.bg-editorial-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(20, 22, 29, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 22, 29, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
