@@ -14,14 +14,11 @@ interface RevealProps {
   yOffset?: number;
 }
 
-/**
- * Editorial scroll-triggered reveal respecting reduced-motion settings.
- */
 export function EditorialReveal({
   children,
   className = "",
   delay = 0,
-  yOffset = 20,
+  yOffset = 16,
 }: RevealProps) {
   const shouldReduceMotion = useReducedMotion();
 
@@ -36,7 +33,7 @@ export function EditorialReveal({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{
-        duration: 0.6,
+        duration: 0.5,
         delay,
         ease: [0.22, 1, 0.36, 1],
       }}
@@ -50,54 +47,27 @@ interface SectionHeaderProps {
   eyebrow: string;
   heading: string;
   subheading?: string;
-  theme?: "dark" | "light";
-  align?: "left" | "center";
 }
 
-/**
- * Shared editorial section header for visual consistency across light and dark bands.
- */
 export function SectionHeader({
   eyebrow,
   heading,
   subheading,
-  theme = "dark",
-  align = "left",
 }: SectionHeaderProps) {
-  const isDark = theme === "dark";
-
   return (
-    <EditorialReveal
-      className={`max-w-3xl ${align === "center" ? "mx-auto text-center" : ""}`}
-    >
-      <div
-        className={`inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.22em] ${
-          isDark ? "text-[#d4a253]" : "text-[#9c6a1c]"
-        } ${align === "center" ? "justify-center" : ""}`}
-      >
-        <span
-          className={`h-px w-7 ${isDark ? "bg-[#d4a253]" : "bg-[#9c6a1c]"}`}
-          aria-hidden="true"
-        />
+    <EditorialReveal className="max-w-2xl">
+      <div className="inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.22em] text-[var(--accent)]">
+        <span className="h-px w-6 bg-[var(--accent)]" aria-hidden="true" />
         <span>{eyebrow}</span>
       </div>
-      <h2
-        className={`mt-4 font-display text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12] ${
-          isDark ? "text-[#f6f4ef]" : "text-[#14161d]"
-        }`}
-      >
+      <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-3xl lg:text-4xl">
         {heading}
       </h2>
       {subheading ? (
-        <p
-          className={`mt-4 text-base leading-relaxed sm:text-lg ${
-            isDark ? "text-[#a1a6b3]" : "text-[#525763]"
-          }`}
-        >
+        <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
           {subheading}
         </p>
       ) : null}
     </EditorialReveal>
   );
 }
-
